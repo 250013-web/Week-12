@@ -1,0 +1,254 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int getMaxGenerated(int n) {
+    vector<int> v(n+1, 0);
+    if (n == 0)
+        return 0;
+
+    v[1] = 1;
+    int max = 1;
+
+    for (int i = 2; i <= n; i++) {
+        if (n % 2 == 0)
+            v[i] = v[i/2];
+        else
+            v[i] = v[i/2] + v[(i/2) + 1];
+
+        if (v[i] > max)
+            max = v[i];
+    }
+    return max;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    cout << getMaxGenerated(n);
+    return 0;
+}
+
+
+/*
+ * Problem 1
+#include <iostream>
+using namespace std;
+
+void findLargest(const int a[][100], int m, int n, int& value, int&row, int& col) {
+for (int i = 0; i < m; i++) {
+for (int j = 0; j < n; j++) {
+if (a[i][j] >= value) {
+value = a[i][j];
+row = i;
+col = j;
+}
+}
+}
+}
+
+int main() {
+int a[100][100], m, n, value, row, col;
+cin >> m >> n;
+for (int i = 0; i < m; i++) {
+for (int j = 0; j < n; j++) {
+cin >> a[i][j];
+}
+}
+value = a[0][0];
+row = 0;
+col = 0;
+findLargest(a, m, n, value, row, col);
+cout << value << " " << row << " " << col;
+return 0;
+}
+*/
+
+/*
+ * Problem 2
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int findMiddleIndex(const vector<int>& v) {
+    int total = 0;
+    for (int i = 0; i < v.size(); i++) {
+        total += v[i];
+    }
+    int left = 0;
+    for (int i = 0; i < v.size(); i++) {
+        int right = total - left - v[i];
+        if (left == right)
+            return i;
+    }
+    return -1;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector <int> v(n);
+    for (int i = 0; i < n; i++) {
+            cin >> v[i];
+    }
+
+    cout << findMiddleIndex(v);
+    return 0;
+}
+
+*/
+
+/*
+ * Problem 3
+#include <iostream>
+using namespace std;
+
+int diagonalSum(const int mat[][100], int n) {
+    int d = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i == j) {
+                d += mat[i][j];
+            }
+            if (i == (n - j - 1)) {
+                d += mat[i][j];
+            }
+        }
+    }
+    if (n%2 == 1) {
+        int v = (n-1)/2;
+        d = d - mat[v][v];
+    }
+
+
+    return d;
+}
+
+int main() {
+    int a[100][100], n;
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> a[i][j];
+        }
+    }
+    cout << diagonalSum(a, n);
+    return 0;
+}
+
+*/
+
+/*
+ * Problem 4
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int countHillValley(const vector<int>& w) {
+    vector <int> v;
+    for (int i = 0; i < w.size(); i++) {
+        if (i == 0 || w[i] != w[i - 1])
+            v.push_back(w[i]);
+    }
+    int count = 0;
+    for (int i = 0; i < v.size() - 1; i++) {
+        if (v[i] > v[i + 1] && v[i] > v[i - 1])
+            count++;
+        if (v[i] < v[i + 1] && v[i] < v[i - 1])
+            count++;
+    }
+    return count;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector <int> v(n);
+    for (int i = 0; i < n; i++) {
+        cin >> v[i];
+    }
+
+    cout << countHillValley(v);
+    return 0;
+}
+
+*/
+
+/*
+ * Problem 5
+#include <iostream>
+using namespace std;
+
+int numSpecial(const int mat[][100], int m, int n) {
+    int row[100] = {};
+    int col[100] = {};
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (mat[i][j] == 1) {
+                row[i]++;
+                col[j]++;
+            }
+        }
+    }
+    int count = 0;
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (mat[i][j] == 1 && row[i] == 1 && col[j] == 1) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+int main() {
+    int a[100][100], m, n;
+    cin >> m >> n;
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> a[i][j];
+        }
+    }
+
+    cout << numSpecial(a, m, n);
+    return 0;
+}
+
+*/
+
+/*
+ * Problem 6
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int getMaxGenerated(int n) {
+    vector<int> v(n+1, 0);
+    if (n == 0)
+        return 0;
+
+    v[1] = 1;
+    int max = 1;
+
+    for (int i = 2; i <= n; i++) {
+        if (n % 2 == 0)
+            v[i] = v[i/2];
+        else
+            v[i] = v[i/2] + v[(i/2) + 1];
+
+        if (v[i] > max)
+            max = v[i];
+    }
+    return max;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    cout << getMaxGenerated(n);
+    return 0;
+}
+
+*/
